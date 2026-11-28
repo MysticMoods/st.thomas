@@ -119,7 +119,7 @@ function Entry({ m, right, onOpen }: { m: Milestone; right: boolean; onOpen: Ope
         <div
           className={cn(
             'mt-6 grid gap-3 lg:mt-0',
-            pictures.length > 1 ? 'grid-cols-2' : 'max-w-xs grid-cols-1',
+            pictures.length > 1 ? 'grid-cols-2' : 'max-w-md grid-cols-1',
             right ? 'lg:col-start-1 lg:row-start-1 lg:ml-auto' : 'lg:col-start-2',
           )}
         >
@@ -128,8 +128,10 @@ function Entry({ m, right, onOpen }: { m: Milestone; right: boolean; onOpen: Ope
               <Picture
                 p={p}
                 onOpen={onOpen}
-                sizes="(max-width: 1024px) 45vw, 260px"
-                frame="aspect-[4/5] w-full"
+                sizes={pictures.length > 1 ? '(max-width: 1024px) 45vw, 260px' : '(max-width: 1024px) 90vw, 448px'}
+                // a pair stands upright side by side; a single picture (a house, a
+                // building) is shown wide, as it was photographed
+                frame={pictures.length > 1 ? 'aspect-[4/5] w-full' : 'aspect-[3/2] w-full'}
               />
               {p.caption ? (
                 <figcaption className="mt-2 font-sans text-2xs uppercase tracking-[0.16em] text-[rgb(var(--muted))]">

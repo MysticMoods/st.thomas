@@ -1,6 +1,23 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  /**
+   * Development only. Watch by polling rather than inotify — this machine runs
+   * out of inotify instances (EMFILE) — and skip the folders of raw photographs
+   * and records, which are large and never part of the app's code.
+   */
+  webpack(config, { dev }) {
+    if (dev) {
+      config.watchOptions = {
+        ...config.watchOptions,
+        poll: 1000,
+        aggregateTimeout: 300,
+        ignored: ['**/node_modules/**', '**/.git/**', '**/.next/**', '**/church/**', '**/c[1-5]/**',
+          '**/Priests/**', '**/members/**', '**/content/.backups/**', '**/public/uploads/**'],
+      }
+    }
+    return config
+  },
   poweredByHeader: false,
   compress: true,
   images: {

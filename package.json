@@ -4,7 +4,7 @@
   "private": true,
   "description": "Bilingual (English / Malayalam) parish website for St. Thomas Church, Mangalassery",
   "scripts": {
-    "dev": "next dev",
+    "dev": "WATCHPACK_POLLING=true next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

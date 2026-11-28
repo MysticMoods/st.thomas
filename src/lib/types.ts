@@ -59,15 +59,28 @@ export type AboutContent = {
     eyebrow: L
     title: L
     lede: L
+    /** The benefactor, honoured above the timeline. */
+    tribute?: {
+      image: string
+      /** The whole, uncropped picture, opened on a click. */
+      full?: string
+      eyebrow: L
+      name: L
+      role: L
+      text: L
+    }
     milestones: {
       year: string
       title: L
       body: L
       image?: string
       caption?: L
-      /** A second picture shown beside the first (the donor and his house). */
+      /** The whole, uncropped picture (a letter, say), opened on a click. */
+      full?: string
+      /** A second picture shown beside the first. */
       image2?: string
       caption2?: L
+      full2?: string
     }[]
   }
 }

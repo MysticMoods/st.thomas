@@ -216,6 +216,12 @@
         "caption": {
           "en": "The petition of 1917",
           "ml": "1917-ലെ അപേക്ഷ"
+        },
+        "full": "/images/site/history-petition-1917-full.jpg",
+        "image2": "/images/site/history-old-school.jpg",
+        "caption2": {
+          "en": "The old school",
+          "ml": "പഴയ സ്കൂൾ"
         }
       },
       {
@@ -239,13 +245,9 @@
           "en": "At the end of 1944, Sankaran Namboothiri of Mangalassery Illam — a family on close terms with the Syrian Christians of the place — gave one acre and twenty-eight cents of land so that a church could be built. In thanks, the Christians named the place after the house that gave it: Mangalassery. The old name, Kizhakkumuri, slowly passed out of use.",
           "ml": "1944-ന്റെ അവസാനം, ഇവിടത്തെ സുറിയാനി ക്രൈസ്തവരുമായി നല്ല ബന്ധം പുലർത്തിയിരുന്ന മംഗലശ്ശേരി ഇല്ലത്തെ ശങ്കരൻ നമ്പൂതിരി പള്ളി പണിയുന്നതിനായി ഒരേക്കർ ഇരുപത്തിയെട്ടു സെന്റ് സ്ഥലം ദാനം ചെയ്തു. അതിനു നന്ദിസൂചകമായി ക്രൈസ്തവർ ഈ സ്ഥലത്തിന് ‘മംഗലശ്ശേരി’ എന്നു പേരിട്ടു. ‘കിഴക്കുമുറി’ എന്ന പഴയ പേര് പതിയെ മറഞ്ഞു."
         },
-        "image": "/images/site/history-namboothiripad.jpg",
+        "image": "/images/site/history-mangalassery-illam.jpg",
+        "full": "/images/site/history-mangalassery-illam-full.jpg",
         "caption": {
-          "en": "Sri Sankaran Namboothiripad",
-          "ml": "ശ്രീ. ശങ്കരൻ നമ്പൂതിരിപ്പാട്"
-        },
-        "image2": "/images/site/history-mangalassery-illam.jpg",
-        "caption2": {
           "en": "Mangalassery Illam",
           "ml": "മംഗലശ്ശേരി ഇല്ലം"
         }
@@ -283,6 +285,26 @@
           "ml": "1947 മേയ് ആയപ്പോഴേക്കും കെട്ടിടത്തിന്റെ എല്ലാ ഭാഗവും പൂർത്തിയായിരുന്നില്ലെങ്കിലും തൽക്കാലാവശ്യത്തിനു മതിയായിരുന്നു. വെഞ്ചിരിപ്പിനുള്ള അനുവാദം ലഭിച്ചു; വി. തോമാശ്ലീഹായുടെ നാമത്തിൽ മംഗലശ്ശേരിയിലെ ആദ്യ ദേവാലയം വെഞ്ചിരിച്ചു."
         }
       }
-    ]
+    ],
+    "tribute": {
+      "image": "/images/site/history-namboothiripad.jpg",
+      "full": "/images/site/history-namboothiripad-full.jpg",
+      "eyebrow": {
+        "en": "In gratitude",
+        "ml": "നന്ദിയോടെ"
+      },
+      "name": {
+        "en": "Sri Sankaran Namboothiripad",
+        "ml": "ശ്രീ. ശങ്കരൻ നമ്പൂതിരിപ്പാട്"
+      },
+      "role": {
+        "en": "Mangalassery Illam · gave the land, 1944",
+        "ml": "മംഗലശ്ശേരി ഇല്ലം · സ്ഥലം ദാനം ചെയ്തു, 1944"
+      },
+      "text": {
+        "en": "This church stands on one acre and twenty-eight cents given by Mangalassery Illam. In 1944 the Illam made this gift to its Christian neighbours, and the place still carries the name of the house that gave it. The parish remembers him in thanks.",
+        "ml": "മംഗലശ്ശേരി ഇല്ലം ദാനം ചെയ്ത ഒരേക്കർ ഇരുപത്തിയെട്ടു സെന്റ് സ്ഥലത്താണ് ഈ ദേവാലയം നിൽക്കുന്നത്. 1944-ൽ ഇല്ലം തങ്ങളുടെ ക്രൈസ്തവ അയൽക്കാർക്കു നൽകിയ ദാനം; ആ ഇല്ലത്തിന്റെ പേരാണ് ഇന്നും ഈ നാടിന്. നന്ദിയോടെ ഇടവക അദ്ദേഹത്തെ സ്മരിക്കുന്നു."
+      }
+    }
   }
 }

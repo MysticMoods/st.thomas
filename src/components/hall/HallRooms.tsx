@@ -66,7 +66,7 @@ export function HallRooms({ hall }: { hall: HallContent }) {
         <StaggerGroup className="mt-16 grid gap-6 lg:grid-cols-2">
           {hall.halls.map((room) => {
             const from = Math.min(...Object.values(room.rates))
-            const images = [room.image, ...room.gallery]
+            const images = [room.image, ...room.gallery].filter(Boolean)
 
             return (
               <motion.article
@@ -79,8 +79,9 @@ export function HallRooms({ hall }: { hall: HallContent }) {
               >
                 <button
                   type="button"
-                  onClick={() => setViewing({ images, index: 0, title: t(room.name) })}
-                  className="group relative block w-full text-left"
+                  onClick={() => images.length && setViewing({ images, index: 0, title: t(room.name) })}
+                  disabled={!images.length}
+                  className="group relative block w-full text-left disabled:cursor-default"
                 >
                   <SmartImage
                     src={room.image}
@@ -92,10 +93,12 @@ export function HallRooms({ hall }: { hall: HallContent }) {
                     wrapperClassName="aspect-[16/10] w-full"
                     className="h-full w-full object-cover"
                   />
+                  {images.length ? (
                   <span className="absolute right-4 top-4 flex items-center gap-2 rounded-sm border border-white/40 bg-navy-950/45 px-3 py-1.5 font-sans text-[0.6rem] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                     <Icon name="plus" className="h-3 w-3" />
                     {formatNumber(images.length, lang)} {t({ en: 'photos', ml: 'ചിത്രങ്ങൾ' })}
                   </span>
+                  ) : null}
                   {room.combines?.length ? (
                     <span className="absolute left-4 top-4 rounded-sm bg-gold-400 px-3 py-1.5 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-navy-950">
                       {t({ en: 'Both halls', ml: 'രണ്ട് ഹാളുകളും' })}
@@ -127,7 +130,7 @@ export function HallRooms({ hall }: { hall: HallContent }) {
                       <button
                         key={src}
                         type="button"
-                        onClick={() => setViewing({ images, index: i + 1, title: t(room.name) })}
+                        onClick={() => setViewing({ images, index: images.indexOf(src), title: t(room.name) })}
                         className="group overflow-hidden rounded-[7px] border border-[rgb(var(--line))] transition-colors hover:border-gold-400"
                       >
                         <SmartImage

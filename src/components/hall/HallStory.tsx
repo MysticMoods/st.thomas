@@ -32,10 +32,13 @@ export function HallStory({ hall }: { hall: HallContent }) {
             <Reveal key={step.title.en} delay={0.04}>
               <article
                 className={cn(
-                  'grid items-center gap-8 lg:grid-cols-2 lg:gap-14',
+                  'grid items-center gap-8 lg:gap-14',
+                  step.image ? 'lg:grid-cols-2' : 'mx-auto max-w-2xl',
                   i % 2 === 1 && 'lg:[&>figure]:order-2',
                 )}
               >
+                {/* a step with no photograph of its own is told in words alone */}
+                {step.image ? (
                 <figure className="overflow-hidden rounded-sm">
                   <SmartImage
                     src={step.image}
@@ -47,6 +50,7 @@ export function HallStory({ hall }: { hall: HallContent }) {
                     className="h-full w-full object-cover"
                   />
                 </figure>
+                ) : null}
 
                 <div>
                   <span className="font-display text-5xl leading-none text-gold-400/35 tabular-nums">

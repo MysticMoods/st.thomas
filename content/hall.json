@@ -109,12 +109,8 @@
         "generator": false,
         "stage": false
       },
-      "image": "/images/site/council.jpg",
-      "gallery": [
-        "/images/site/community-group.jpg",
-        "/images/site/catechism-children.jpg",
-        "/images/site/family-units.jpg"
-      ],
+      "image": "",
+      "gallery": [],
       "rates": {
         "morning": 1500,
         "evening": 2000,
@@ -144,12 +140,8 @@
         "generator": true,
         "stage": false
       },
-      "image": "/images/site/community-group.jpg",
-      "gallery": [
-        "/images/site/community-family.jpg",
-        "/images/site/seniors.jpg",
-        "/images/site/youth-group.jpg"
-      ],
+      "image": "",
+      "gallery": [],
       "rates": {
         "morning": 4000,
         "evening": 5000,
@@ -182,12 +174,8 @@
         "generator": true,
         "stage": true
       },
-      "image": "/images/site/interior-feast.jpg",
-      "gallery": [
-        "/images/site/choir-strings.jpg",
-        "/images/site/choir-piano.jpg",
-        "/images/site/congregation.jpg"
-      ],
+      "image": "",
+      "gallery": [],
       "rates": {
         "morning": 6000,
         "evening": 7000,
@@ -225,12 +213,8 @@
         "generator": true,
         "stage": true
       },
-      "image": "/images/site/congregation.jpg",
-      "gallery": [
-        "/images/site/church-exterior.jpg",
-        "/images/site/community-group.jpg",
-        "/images/site/choir-piano.jpg"
-      ],
+      "image": "",
+      "gallery": [],
       "rates": {
         "morning": 9000,
         "evening": 11000,
@@ -258,7 +242,7 @@
         "en": "Find the day on the calendar below and send the request, or walk into the parish office between nine and one. The office rings back the same week, and the day is held for seven days while the advance is brought in.",
         "ml": "താഴെയുള്ള കലണ്ടറിൽ ദിവസം കണ്ടെത്തി അപേക്ഷ അയയ്ക്കുക, അല്ലെങ്കിൽ രാവിലെ ഒൻപതിനും ഉച്ചയ്ക്ക് ഒന്നിനും ഇടയിൽ ഇടവക ഓഫീസിൽ വരുക. അതേ ആഴ്ചയിൽ ഓഫീസ് തിരികെ വിളിക്കും; അഡ്വാൻസ് എത്തുന്നതുവരെ ഏഴ് ദിവസത്തേക്ക് ദിവസം മാറ്റിവയ്ക്കും."
       },
-      "image": "/images/site/council.jpg"
+      "image": ""
     },
     {
       "title": {
@@ -280,7 +264,7 @@
         "en": "Chairs and tables are laid out before you arrive. The medium and large halls are air conditioned and carry generator backup, so neither the heat nor a power cut interrupts the day.",
         "ml": "നിങ്ങൾ എത്തുന്നതിനു മുൻപേ കസേരകളും മേശകളും ഒരുക്കിയിരിക്കും. ഇടത്തരം, വലിയ ഹാളുകൾ എയർ കണ്ടീഷൻ ചെയ്തതും ജനറേറ്റർ സൗകര്യമുള്ളതുമാണ് — ചൂടോ വൈദ്യുതി മുടക്കമോ ദിവസത്തെ തടസ്സപ്പെടുത്തില്ല."
       },
-      "image": "/images/site/community-group.jpg"
+      "image": ""
     },
     {
       "title": {
@@ -291,7 +275,7 @@
         "en": "The large hall carries a thirty foot stage with a green room behind it. Microphones, speakers and a twelve foot projector screen are all arranged through the parish rather than hired outside.",
         "ml": "വലിയ ഹാളിൽ പിന്നിൽ ഗ്രീൻ റൂമോടു കൂടിയ മുപ്പത് അടി വേദിയുണ്ട്. മൈക്രോഫോണുകൾ, സ്പീക്കറുകൾ, പന്ത്രണ്ട് അടി പ്രൊജക്ടർ സ്ക്രീൻ എന്നിവ പുറത്തുനിന്ന് വാടകയ്കെടുക്കാതെ ഇടവക വഴി ക്രമീകരിക്കുന്നു."
       },
-      "image": "/images/site/choir-strings.jpg"
+      "image": ""
     },
     {
       "title": {
@@ -302,7 +286,7 @@
         "en": "A shared kitchen with gas, vessels and a serving counter opens onto both large halls. Bring your own cook or caterer — the parish only asks to be told who is coming in.",
         "ml": "ഗ്യാസ്, പാത്രങ്ങൾ, സെർവിംഗ് കൗണ്ടർ എന്നിവയുള്ള പൊതു അടുക്കള രണ്ട് വലിയ ഹാളുകളിലേക്കും തുറക്കുന്നു. സ്വന്തം പാചകക്കാരെയോ കാറ്ററിംഗ് സംഘത്തെയോ കൊണ്ടുവരാം — ആരാണ് വരുന്നതെന്ന് ഇടവകയെ അറിയിച്ചാൽ മതി."
       },
-      "image": "/images/site/wheat-hands.jpg"
+      "image": ""
     },
     {
       "title": {

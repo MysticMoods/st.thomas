@@ -66,7 +66,7 @@ export default async function HomePage() {
         </EditableSection>
 
         <ParallaxBand
-          image="/images/site/votive.jpg"
+          image="/images/site/hero-vault.jpg"
           verse={{
             en: 'Remember your leaders, who spoke the word of God to you.',
             ml: 'ദൈവവചനം നിങ്ങളോട് പ്രസംഗിച്ച നിങ്ങളുടെ നായകന്മാരെ ഓർക്കുവിൻ.',
@@ -83,7 +83,7 @@ export default async function HomePage() {
         </EditableSection>
 
         <ParallaxBand
-          image="/images/site/candles-cross.jpg"
+          image="/images/site/gallery-aisle.jpg"
           verse={{
             en: 'Where two or three are gathered in my name, there am I among them.',
             ml: 'രണ്ടോ മൂന്നോ പേർ എന്റെ നാമത്തിൽ ഒരുമിച്ചു കൂടുന്നിടത്ത് ഞാൻ അവരുടെ മധ്യേ ഉണ്ട്.',

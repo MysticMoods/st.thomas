@@ -66,7 +66,9 @@ export function Gallery({ gallery }: { gallery: GalleryContent }) {
         />
 
         <div className="no-scrollbar mt-14 flex gap-2 overflow-x-auto pb-2 md:flex-wrap md:justify-center">
-          {gallery.categories.map((cat) => (
+          {gallery.categories
+            .filter((cat) => cat.id === 'all' || gallery.items.some((i) => i.category === cat.id))
+            .map((cat) => (
             <button
               key={cat.id}
               type="button"

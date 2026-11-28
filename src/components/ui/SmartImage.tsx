@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { ParishEmblem } from './ParishEmblem'
+
 /**
  * next/image with a skeleton placeholder that fades out on load, plus an
  * optional slow zoom on hover. Used for every photograph on the site.
@@ -29,6 +31,24 @@ export function SmartImage({
       setLoaded(true)
     }
   }, [])
+
+  // No photograph yet: a quiet panel with the parish emblem, never a stranger's picture.
+  if (!props.src) {
+    return (
+      <span
+        className={cn(
+          'relative grid place-items-center overflow-hidden bg-gradient-to-b from-navy-800 to-navy-950',
+          rounded && 'rounded-sm',
+          wrapperClassName,
+        )}
+        role={props.alt ? 'img' : undefined}
+        aria-label={props.alt || undefined}
+        aria-hidden={props.alt ? undefined : true}
+      >
+        <ParishEmblem variant="gold" className="h-1/3 max-h-28 w-1/3 max-w-28 opacity-25" />
+      </span>
+    )
+  }
 
   return (
     <span

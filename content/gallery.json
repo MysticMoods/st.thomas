@@ -138,283 +138,103 @@
       }
     },
     {
-      "id": "g08",
-      "category": "mass",
-      "src": "/images/site/candles-cross.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Candles set for the altar",
-        "ml": "അൾത്താരയ്ക്കായി ഒരുക്കിയ തിരികൾ"
-      }
-    },
-    {
-      "id": "g09",
-      "category": "mass",
-      "src": "/images/site/congregation.jpg",
+      "id": "g60",
+      "category": "church",
+      "src": "/images/site/church-front.jpg",
       "span": "wide",
       "caption": {
-        "en": "The eight o'clock congregation",
-        "ml": "എട്ടു മണി കുർബാനയിലെ ജനം"
+        "en": "St. Thomas Church, Mangalassery",
+        "ml": "സെന്റ് തോമസ് ദേവാലയം, മംഗലശ്ശേരി"
       }
     },
     {
-      "id": "g11",
-      "category": "christmas",
-      "src": "/images/site/christmas-lights.jpg",
+      "id": "g61",
+      "category": "church",
+      "src": "/images/site/altar.jpg",
       "span": "normal",
       "caption": {
-        "en": "Lights on the hill path",
-        "ml": "കുന്നിൻ പാതയിലെ ദീപങ്ങൾ"
+        "en": "The main altar",
+        "ml": "പ്രധാന അൾത്താര"
       }
     },
     {
-      "id": "g12",
-      "category": "christmas",
-      "src": "/images/site/christmas-tree.jpg",
+      "id": "g62",
+      "category": "church",
+      "src": "/images/site/steeple.jpg",
       "span": "normal",
       "caption": {
-        "en": "The crib beside the sanctuary",
-        "ml": "മദ്ബഹായ്ക്കരികിലെ പുൽക്കൂട്"
+        "en": "The cross above the façade",
+        "ml": "മുഖപ്പിനു മുകളിലെ കുരിശ്"
       }
     },
     {
-      "id": "g13",
-      "category": "christmas",
-      "src": "/images/site/christmas-star.jpg",
+      "id": "g63",
+      "category": "church",
+      "src": "/images/site/doorway-light.jpg",
+      "span": "normal",
+      "caption": {
+        "en": "The front doors",
+        "ml": "പ്രധാന വാതിലുകൾ"
+      }
+    },
+    {
+      "id": "g64",
+      "category": "church",
+      "src": "/images/site/history-first-church.jpg",
       "span": "tall",
       "caption": {
-        "en": "The star, carried in procession",
-        "ml": "പ്രദക്ഷിണത്തിൽ വഹിക്കുന്ന നക്ഷത്രം"
+        "en": "The first church, blessed in 1947",
+        "ml": "1947-ൽ വെഞ്ചിരിച്ച ആദ്യ ദേവാലയം"
       }
     },
     {
-      "id": "g14",
-      "category": "christmas",
-      "src": "/images/site/christmas-garland.jpg",
+      "id": "g70",
+      "category": "church",
+      "src": "/images/site/chapel-velankanni.jpg",
       "span": "normal",
       "caption": {
-        "en": "Midnight Mass preparations",
-        "ml": "പാതിരാ കുർബാനയുടെ ഒരുക്കങ്ങൾ"
+        "en": "Our Lady of Velankanni Chapel",
+        "ml": "വേളാങ്കണ്ണി മാതാവിന്റെ കപ്പേള"
       }
     },
     {
-      "id": "g15",
-      "category": "easter",
-      "src": "/images/site/candle-quiet.jpg",
+      "id": "g71",
+      "category": "church",
+      "src": "/images/site/chapel-grotto.jpg",
       "span": "normal",
       "caption": {
-        "en": "The Paschal vigil",
-        "ml": "ഉയിർപ്പു ജാഗരണം"
+        "en": "St. Mary's Grotto",
+        "ml": "സെന്റ് മേരീസ് ഗ്രോട്ടോ"
       }
     },
     {
-      "id": "g16",
-      "category": "easter",
-      "src": "/images/site/winter-dawn.jpg",
-      "span": "wide",
-      "caption": {
-        "en": "Dawn of the Resurrection",
-        "ml": "ഉയിർപ്പിന്റെ പ്രഭാതം"
-      }
-    },
-    {
-      "id": "g17",
-      "category": "easter",
-      "src": "/images/site/arch-stone.jpg",
+      "id": "g72",
+      "category": "church",
+      "src": "/images/site/chapel-gethsemane.jpg",
       "span": "normal",
       "caption": {
-        "en": "The stone rolled away",
-        "ml": "ഉരുട്ടിമാറ്റപ്പെട്ട കല്ല്"
+        "en": "Gethsemane Chapel",
+        "ml": "ഗത്സെമേൻ കപ്പേള"
       }
     },
     {
-      "id": "g18",
-      "category": "feast",
-      "src": "/images/site/lantern.jpg",
+      "id": "g73",
+      "category": "church",
+      "src": "/images/site/chapel-our-lady.jpg",
       "span": "normal",
       "caption": {
-        "en": "Lamps for the Dukhrana",
-        "ml": "ദുക്റാനയ്ക്കുള്ള വിളക്കുകൾ"
+        "en": "Our Lady's Chapel",
+        "ml": "മാതാവിന്റെ കപ്പേള"
       }
     },
     {
-      "id": "g20",
-      "category": "feast",
-      "src": "/images/site/wooden-church.jpg",
-      "span": "wide",
-      "caption": {
-        "en": "Procession route, first station",
-        "ml": "പ്രദക്ഷിണ വഴി, ഒന്നാം സ്ഥലം"
-      }
-    },
-    {
-      "id": "g21",
-      "category": "retreats",
-      "src": "/images/site/prayer-girl.jpg",
+      "id": "g74",
+      "category": "church",
+      "src": "/images/site/chapel-jai-jesus.jpg",
       "span": "normal",
       "caption": {
-        "en": "Lenten retreat, third day",
-        "ml": "നോമ്പുകാല ധ്യാനം, മൂന്നാം ദിവസം"
-      }
-    },
-    {
-      "id": "g22",
-      "category": "retreats",
-      "src": "/images/site/bible-reading.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Morning session, parish hall",
-        "ml": "പ്രഭാത സെഷൻ, ഇടവക ഹാൾ"
-      }
-    },
-    {
-      "id": "g23",
-      "category": "retreats",
-      "src": "/images/site/rustic-candle.jpg",
-      "span": "tall",
-      "caption": {
-        "en": "Night vigil of the youth retreat",
-        "ml": "യുവജന ധ്യാനത്തിലെ രാത്രി ജാഗരണം"
-      }
-    },
-    {
-      "id": "g24",
-      "category": "youth",
-      "src": "/images/site/youth-group.jpg",
-      "span": "wide",
-      "caption": {
-        "en": "Friday gathering",
-        "ml": "വെള്ളിയാഴ്ച കൂട്ടായ്മ"
-      }
-    },
-    {
-      "id": "g25",
-      "category": "youth",
-      "src": "/images/site/youth-outing.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Pilgrimage on foot to Malayattoor",
-        "ml": "മലയാറ്റൂരിലേക്കുള്ള കാൽനട തീർത്ഥാടനം"
-      }
-    },
-    {
-      "id": "g26",
-      "category": "youth",
-      "src": "/images/site/choir-strings.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Youth music ministry",
-        "ml": "യുവജന സംഗീത ശുശ്രൂഷ"
-      }
-    },
-    {
-      "id": "g27",
-      "category": "catechism",
-      "src": "/images/site/catechism-children.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Sunday class, grade four",
-        "ml": "ഞായറാഴ്ച ക്ലാസ്, നാലാം ക്ലാസ്"
-      }
-    },
-    {
-      "id": "g28",
-      "category": "catechism",
-      "src": "/images/site/catechism-reading.jpg",
-      "span": "wide",
-      "caption": {
-        "en": "First Communion preparation",
-        "ml": "ആദ്യ കുർബാന സ്വീകരണ ഒരുക്കം"
-      }
-    },
-    {
-      "id": "g29",
-      "category": "catechism",
-      "src": "/images/site/catechism-notes.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Annual scripture examination",
-        "ml": "വാർഷിക വേദപാഠ പരീക്ഷ"
-      }
-    },
-    {
-      "id": "g30",
-      "category": "catechism",
-      "src": "/images/site/children-joy.jpg",
-      "span": "tall",
-      "caption": {
-        "en": "After the children's homily",
-        "ml": "കുട്ടികളുടെ പ്രസംഗത്തിനു ശേഷം"
-      }
-    },
-    {
-      "id": "g31",
-      "category": "charity",
-      "src": "/images/site/charity-hands.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Sunday provision rounds",
-        "ml": "ഞായറാഴ്ചത്തെ ഭക്ഷ്യവിതരണം"
-      }
-    },
-    {
-      "id": "g32",
-      "category": "charity",
-      "src": "/images/site/seniors.jpg",
-      "span": "wide",
-      "caption": {
-        "en": "Visiting our elders",
-        "ml": "മുതിർന്നവരെ സന്ദർശിക്കുന്നു"
-      }
-    },
-    {
-      "id": "g33",
-      "category": "charity",
-      "src": "/images/site/bible-study.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Books for the parish school",
-        "ml": "ഇടവക സ്കൂളിനുള്ള പുസ്തകങ്ങൾ"
-      }
-    },
-    {
-      "id": "g34",
-      "category": "community",
-      "src": "/images/site/community-family.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Family unit Sunday",
-        "ml": "കുടുംബക്കൂട്ടായ്മ ഞായർ"
-      }
-    },
-    {
-      "id": "g35",
-      "category": "community",
-      "src": "/images/site/community-women.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Mathruvedi feast kitchen",
-        "ml": "മാതൃവേദി തിരുനാൾ അടുക്കള"
-      }
-    },
-    {
-      "id": "g37",
-      "category": "community",
-      "src": "/images/site/community-street.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "After the last Mass",
-        "ml": "അവസാന കുർബാനയ്ക്കു ശേഷം"
-      }
-    },
-    {
-      "id": "g38",
-      "category": "community",
-      "src": "/images/site/council.jpg",
-      "span": "normal",
-      "caption": {
-        "en": "Parish council, monthly meeting",
-        "ml": "ഇടവക കൗൺസിൽ, പ്രതിമാസ യോഗം"
+        "en": "Jai Jesus Chapel",
+        "ml": "ജയ് ജീസസ് കപ്പേള"
       }
     }
   ]

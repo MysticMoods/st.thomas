@@ -30,20 +30,37 @@ export function About({ about, site }: { about: AboutContent; site: SiteContent 
               variants={staggerItem}
               className={cn(
                 'card card-hover group flex flex-col',
-                i === 0 && 'sm:col-span-2 lg:col-span-2',
+                // the history card spans two columns: its photograph (the first
+                // church, a tall facade) stands upright beside the words
+                i === 0 && 'sm:col-span-2 sm:flex-row lg:col-span-2',
               )}
             >
-              <SmartImage
-                src={card.image}
-                alt={t(card.title)}
-                width={1200}
-                height={800}
-                zoom
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                wrapperClassName={cn('w-full', i === 0 ? 'aspect-[16/9]' : 'aspect-[3/2]')}
-                className="h-full w-full object-cover"
-              />
-              <div className="flex flex-1 flex-col gap-4 p-7 sm:p-9">
+              {i === 0 ? (
+                // the first church, a tall facade, stands upright beside the words
+                <div className="relative aspect-[4/5] w-full sm:aspect-auto sm:w-[42%] sm:shrink-0">
+                  <SmartImage
+                    src={card.image}
+                    alt={t(card.title)}
+                    fill
+                    zoom
+                    sizes="(max-width: 640px) 100vw, 360px"
+                    wrapperClassName="!absolute inset-0"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <SmartImage
+                  src={card.image}
+                  alt={t(card.title)}
+                  width={1200}
+                  height={800}
+                  zoom
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  wrapperClassName="aspect-[3/2] w-full"
+                  className="h-full w-full object-cover"
+                />
+              )}
+              <div className={cn('flex flex-1 flex-col gap-4 p-7 sm:p-9', i === 0 && 'sm:justify-center')}>
                 <span className="eyebrow">{t(card.kicker)}</span>
                 <h3 className="heading-md">{t(card.title)}</h3>
                 <span className="gold-rule w-14 opacity-70" aria-hidden="true" />

@@ -525,7 +525,9 @@ export function Navigation({
               </button>
 
               <a
-                href={`/admin?next=${encodeURIComponent(pathname || "/")}`}
+                // signing in always opens the dashboard, which opens on the site, ready to edit
+                href="/admin"
+                target="_top"
                 className="mt-6 flex items-center justify-center gap-2 rounded-sm border border-[rgb(var(--line))] py-3 font-sans text-2xs uppercase tracking-[0.16em] text-[rgb(var(--muted))] transition-colors hover:border-gold-400 hover:text-gold-500"
               >
                 <Icon name="lock" className="h-3.5 w-3.5" />

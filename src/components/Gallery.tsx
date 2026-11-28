@@ -148,7 +148,7 @@ export function Gallery({ gallery }: { gallery: GalleryContent }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[90] flex flex-col bg-navy-950/96 backdrop-blur-md"
+            className="fixed inset-0 z-[90] flex flex-col bg-navy-950/[0.96] backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-label={t(active.caption)}

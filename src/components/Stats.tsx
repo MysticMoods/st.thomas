@@ -22,7 +22,7 @@ export function Stats({ stats }: { stats: StatsContent }) {
         sizes="100vw"
         className="pointer-events-none object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-navy-950/88" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-navy-950/[0.88]" aria-hidden="true" />
       <div className="pointer-events-none grain absolute inset-0" aria-hidden="true" />
 
       <div className="container relative">

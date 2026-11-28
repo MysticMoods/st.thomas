@@ -13,13 +13,13 @@ import { SectionHeading } from './ui/SectionHeading'
 
 const TAG_STYLES: Record<string, string> = {
   liturgy: 'bg-gold-400/15 text-gold-700 dark:text-gold-300',
-  prayer: 'bg-navy-500/12 text-navy-600 dark:text-navy-200',
+  prayer: 'bg-navy-500/[0.12] text-navy-600 dark:text-navy-200',
   community: 'bg-stone-500/15 text-stone-700 dark:text-stone-300',
-  formation: 'bg-burgundy-500/12 text-burgundy-600 dark:text-burgundy-300',
-  music: 'bg-gold-500/12 text-gold-700 dark:text-gold-300',
+  formation: 'bg-burgundy-500/[0.12] text-burgundy-600 dark:text-burgundy-300',
+  music: 'bg-gold-500/[0.12] text-gold-700 dark:text-gold-300',
   youth: 'bg-burgundy-400/15 text-burgundy-600 dark:text-burgundy-300',
-  sacrament: 'bg-navy-400/12 text-navy-600 dark:text-navy-200',
-  service: 'bg-stone-400/18 text-stone-700 dark:text-stone-300',
+  sacrament: 'bg-navy-400/[0.12] text-navy-600 dark:text-navy-200',
+  service: 'bg-stone-400/[0.18] text-stone-700 dark:text-stone-300',
 }
 
 export function WeeklyCalendar({ events }: { events: EventsContent }) {

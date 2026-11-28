@@ -1,11 +1,16 @@
 /*
  * St. Thomas Church, Mangalassery — offline shell.
  *
- * Photographs, fonts and static assets are served cache-first so the site opens
- * instantly on a poor connection. Pages are network-first so parish notices are
- * never stale. Nothing under /api or /admin is ever cached.
+ * The app's own build files are served cache-first — their names change with
+ * every build, so a cached copy is never out of date. Photographs are shown
+ * from the cache and refreshed behind it, because the parish replaces them
+ * under the same names. Pages are network-first so parish notices are never
+ * stale. Nothing under /api or /admin is ever cached.
+ *
+ * A file whose name carries no build hash (the development server's) is never
+ * cached at all: that is what once kept an old dashboard in a browser for days.
  */
-const VERSION = 'stc-v2'
+const VERSION = 'stc-v3'
 const ASSETS = `${VERSION}-assets`
 const PAGES = `${VERSION}-pages`
 const OFFLINE_URL = '/'
@@ -46,22 +51,46 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (!cacheable(url) && url.origin === self.location.origin) return
 
-  const isAsset =
-    url.pathname.startsWith('/images/') ||
-    url.pathname.startsWith('/uploads/') ||
-    url.pathname.startsWith('/_next/static/') ||
-    /\.(css|js|woff2?|svg|png|jpe?g|webp|avif|ico)$/.test(url.pathname)
+  // Built files carry a content hash in their name; without one it may change.
+  const isBuild = url.pathname.startsWith('/_next/static/')
+  const hashed = /[.-][0-9a-f]{8,}\.(js|css|woff2?)$/.test(url.pathname) || url.pathname.includes('/media/')
+  if (isBuild && !hashed) return
 
-  if (isAsset) {
+  if (isBuild) {
     event.respondWith(
       caches.match(request).then(
         (hit) =>
           hit ||
           fetch(request).then((response) => {
-            const copy = response.clone()
-            caches.open(ASSETS).then((cache) => cache.put(request, copy))
+            if (response.ok) {
+              const copy = response.clone()
+              caches.open(ASSETS).then((cache) => cache.put(request, copy))
+            }
             return response
           }),
+      ),
+    )
+    return
+  }
+
+  const isMedia =
+    url.pathname.startsWith('/images/') ||
+    url.pathname.startsWith('/uploads/') ||
+    /\.(svg|png|jpe?g|webp|avif|ico|woff2?)$/.test(url.pathname)
+
+  if (isMedia) {
+    // the cached copy at once, a fresh one fetched behind it for next time
+    event.respondWith(
+      caches.open(ASSETS).then((cache) =>
+        cache.match(request).then((hit) => {
+          const fresh = fetch(request)
+            .then((response) => {
+              if (response.ok) cache.put(request, response.clone())
+              return response
+            })
+            .catch(() => hit)
+          return hit || fresh
+        }),
       ),
     )
     return

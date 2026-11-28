@@ -54,6 +54,22 @@ export type AboutContent = {
   cards: { id: string; kicker: L; title: L; image: string; body: L }[]
   parishInfo: { label: L; value: L }[]
   logo: { title: L; description: L }
+  /** The parish's history, told as dated milestones under the About cards. */
+  story?: {
+    eyebrow: L
+    title: L
+    lede: L
+    milestones: {
+      year: string
+      title: L
+      body: L
+      image?: string
+      caption?: L
+      /** A second picture shown beside the first (the donor and his house). */
+      image2?: string
+      caption2?: L
+    }[]
+  }
 }
 
 export type MassContent = {

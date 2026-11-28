@@ -4,6 +4,7 @@ import { useLang } from '@/lib/i18n'
 import type { AboutContent, SiteContent } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
+import { ParishStory } from './ParishStory'
 import { Icon } from './ui/Icon'
 import { ParishEmblem } from './ui/ParishEmblem'
 import { Reveal, StaggerGroup, staggerItem } from './ui/Reveal'
@@ -69,6 +70,8 @@ export function About({ about, site }: { about: AboutContent; site: SiteContent 
             </motion.article>
           ))}
         </StaggerGroup>
+
+        {about.story ? <ParishStory story={about.story} /> : null}
 
         {/* emblem + parish register */}
         <div className="mt-24 grid items-center gap-14 lg:mt-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20">

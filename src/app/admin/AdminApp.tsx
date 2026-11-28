@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 import { HallBookings } from './HallBookings'
 import { HallReviews } from './HallReviews'
 import { OfficeRequests } from './OfficeRequests'
+import { SitePreview } from './SitePreview'
 import { Activity } from './ops/Activity'
 import { ReplyBox } from './ops/ReplyBox'
 import { Letters } from './ops/Letters'
@@ -21,10 +22,11 @@ import { System } from './ops/System'
 import { Visits } from './ops/Visits'
 
 /**
- * Everything the main pane can show. Writing the site is not among them: that
- * happens on the pages themselves, where you can see what you are changing.
+ * Everything the main pane can show. Writing the site happens on the pages
+ * themselves — `site` puts them in a frame here, already open for editing.
  */
 type PanelKey =
+  | 'site'
   | 'inbox'
   | 'donations'
   | 'hall-bookings'
@@ -85,9 +87,8 @@ type Submissions = {
 
 export function AdminApp() {
   const { theme, toggle } = useTheme()
-  // The first thing anybody opening this wants is what has come in since they
-  // last looked.
-  const [active, setActive] = useState<PanelKey>('office-requests')
+  // The dashboard opens on the site itself, ready to edit.
+  const [active, setActive] = useState<PanelKey>('site')
   /** Who is signed in, so the panels know what to offer them. */
   const [you, setYou] = useState<{ username: string; role: Role } | null>(null)
   const [submissions, setSubmissions] = useState<Submissions | null>(null)
@@ -126,6 +127,7 @@ export function AdminApp() {
   }
 
   /** Panels that hold what people have sent in. */
+  const SITE: PanelEntry = { key: 'site', name: 'Edit the pages', icon: 'sparkle', blurb: 'The live site, open for editing', area: 'pages' }
   const INBOXES: PanelEntry[] = [
     { key: 'office-requests', name: 'Office Requests', icon: 'scroll', blurb: 'Mass intentions, certificates and prayers', area: 'office' },
     { key: 'hall-bookings', name: 'Hall Bookings', icon: 'calendar', blurb: 'Requests to confirm or decline', area: 'hall' },
@@ -143,7 +145,7 @@ export function AdminApp() {
   // Somebody whose role does not include the panel the dashboard opens on —
   // a treasurer, who sees only the giving — is moved to the first one that is
   // theirs, rather than shown an empty frame and left to guess.
-  const allowed = [...INBOXES, ...OPERATIONS].filter(mine)
+  const allowed = [SITE, ...INBOXES, ...OPERATIONS].filter(mine)
   useEffect(() => {
     if (!you) return
     if (allowed.length === 0) return
@@ -151,6 +153,7 @@ export function AdminApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [you, active])
 
+  const showSite = mine(SITE) && matches(`${SITE.name} ${SITE.blurb} edit site preview`)
   const utilities = INBOXES.filter(
     (entry) => mine(entry) && matches(`${entry.name} ${entry.blurb} ${entry.key}`),
   )
@@ -243,22 +246,30 @@ export function AdminApp() {
               />
             </label>
 
-            <a
-              href="/"
-              className="mb-2 flex items-start gap-3 rounded-sm border border-gold-400/50 bg-gold-400/10 px-4 py-3 text-left transition-colors hover:border-gold-400"
-            >
-              <Icon name="sparkle" className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
-              <span className="min-w-0">
-                <span className="block font-sans text-sm font-medium text-[rgb(var(--ink))]">
-                  Edit the pages
+            {showSite ? (
+              <button
+                type="button"
+                onClick={() => open('site')}
+                className={cn(
+                  'mb-2 flex items-start gap-3 rounded-sm border px-4 py-3 text-left transition-colors',
+                  active === 'site'
+                    ? 'border-gold-400 bg-gold-400/20'
+                    : 'border-gold-400/50 bg-gold-400/10 hover:border-gold-400',
+                )}
+              >
+                <Icon name="sparkle" className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
+                <span className="min-w-0">
+                  <span className="block font-sans text-sm font-medium text-[rgb(var(--ink))]">
+                    {SITE.name}
+                  </span>
+                  <span className="mt-0.5 block font-sans text-2xs leading-snug text-[rgb(var(--muted))]">
+                    {SITE.blurb}
+                  </span>
                 </span>
-                <span className="mt-0.5 block font-sans text-2xs leading-snug text-[rgb(var(--muted))]">
-                  On the site itself — open a page and press Edit this page
-                </span>
-              </span>
-            </a>
+              </button>
+            ) : null}
 
-            {utilities.length === 0 && operations.length === 0 ? (
+            {!showSite && utilities.length === 0 && operations.length === 0 ? (
               <p className="px-4 py-3 font-sans text-2xs text-[rgb(var(--muted))]">
                 Nothing matches “{search}”.
               </p>
@@ -343,7 +354,9 @@ export function AdminApp() {
         ) : null}
 
         <main className="min-w-0 flex-1">
-          {active === 'office-requests' ? (
+          {active === 'site' ? (
+            <SitePreview />
+          ) : active === 'office-requests' ? (
             <OfficeRequests />
           ) : active === 'hall-bookings' ? (
             <HallBookings />

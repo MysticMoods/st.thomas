@@ -42,6 +42,8 @@ export function SiteMetrics() {
   // one line per page view
   useEffect(() => {
     if (!pathname || pathname.startsWith('/admin')) return
+    // the dashboard's own preview of the site is staff, not a reader
+    if (window.self !== window.top) return
     const dnt =
       navigator.doNotTrack === '1' ||
       (window as { doNotTrack?: string }).doNotTrack === '1'

@@ -108,10 +108,19 @@ await page.keyboard.press('Escape'); await page.waitForTimeout(1000)
 ok('lightbox closes on Escape', (await page.locator('[role=dialog]').count()) === 0)
 
 // gallery filter
-await page.locator('#gallery button:has-text("Christmas")').click()
-await page.waitForTimeout(800)
-ok('gallery category filter', (await page.locator('#gallery button.group').count()) === 4,
-   `${await page.locator('#gallery button.group').count()} items`)
+// Only categories that hold photographs are offered; an empty one is hidden.
+{
+  const g = JSON.parse(readFileSync('content/gallery.json', 'utf-8'))
+  const used = new Set(g.items.map((i) => i.category))
+  const offered = await page.locator('#gallery button[aria-pressed]').count()
+  ok('gallery offers only categories with photographs', offered === 1 + used.size, `${offered} filters`)
+  const first = g.categories.find((c) => used.has(c.id))
+  await page.locator(`#gallery button[aria-pressed]:has-text("${first.label.en}")`).click()
+  await page.waitForTimeout(800)
+  const want = g.items.filter((i) => i.category === first.id).length
+  const shown = await page.locator('#gallery button.group').count()
+  ok('gallery category filter', shown === want, `${shown} of ${want} items`)
+}
 
 // notice expand
 await page.locator('#notices').scrollIntoViewIfNeeded(); await page.waitForTimeout(900)
@@ -585,16 +594,26 @@ ok('the house rules stand beside the questions',
 ok('the page closes by asking for the date',
    /let us find your date/i.test(await page.locator('main').innerText()))
 
-ok('each hall has its own gallery', (await page.locator('#halls article button img').count()) >= 12,
-   `${await page.locator('#halls article button img').count()} thumbnails`)
-
-// the gallery opens and closes
-await page.locator('#halls article button').first().click()
-await page.waitForTimeout(900)
-ok('a hall gallery opens full screen', (await page.locator('[role=dialog]').count()) === 1)
-await page.keyboard.press('Escape')
-await page.waitForTimeout(700)
-ok('the gallery closes on Escape', (await page.locator('[role=dialog]').count()) === 0)
+// Each hall shows the photographs it has; one with none yet shows a quiet
+// panel and opens nothing, rather than a stranger's picture.
+{
+  const halls = JSON.parse(readFileSync('content/hall.json', 'utf-8')).halls
+  const photos = halls.reduce((n, h) => n + (h.image ? 1 : 0) + h.gallery.length, 0)
+  const shown = await page.locator('#halls article button img').count()
+  ok('each hall shows its own photographs', shown === photos, `${shown} of ${photos}`)
+  const withPhotos = halls.findIndex((h) => h.image || h.gallery.length)
+  if (withPhotos >= 0) {
+    await page.locator('#halls article').nth(withPhotos).locator('button').first().click()
+    await page.waitForTimeout(900)
+    ok('a hall gallery opens full screen', (await page.locator('[role=dialog]').count()) === 1)
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(700)
+    ok('the gallery closes on Escape', (await page.locator('[role=dialog]').count()) === 0)
+  } else {
+    ok('a hall without photographs opens nothing',
+       await page.locator('#halls article button').first().isDisabled())
+  }
+}
 
 // picking a hall changes what can be asked for: the small hall has no AC
 await page.locator('button:has-text("Small Hall")').last().click()
@@ -830,18 +849,23 @@ ok('reviews are not moderatable when signed out',
 
 // ---- admin round trip
 await page.goto('http://localhost:3000/admin', { waitUntil: 'domcontentloaded' })
-ok('admin shows login when signed out', (await page.locator('#admin-password').count()) === 1 && (await page.locator('#admin-username').count()) === 1)
+ok('admin shows login when signed out', (await page.locator('#admin-password').count()) === 1 && (await page.locator('#admin-email').count()) === 1)
 // Upper case on purpose: the user ID is case-insensitive.
-await page.fill('#admin-username', ADMIN_USER.toUpperCase())
+await page.fill('#admin-email', ADMIN_USER.toUpperCase())
 await page.fill('#admin-password', ADMIN_PASS)
 await page.click('button[type=submit]')
 await page.waitForTimeout(3500)
-// Signing in now returns staff to the site in administrative mode, not to the
-// dashboard, so that is what the redirect should show.
-ok('signing in returns to the site in admin mode',
-   new URL(page.url()).pathname === '/' &&
-   (await page.evaluate(() => document.body.dataset.admin)) === 'true',
-   page.url())
+// Signing in opens the dashboard, whose first panel is the site in a frame,
+// already open for editing.
+ok('signing in opens the dashboard', new URL(page.url()).pathname === '/admin', page.url())
+{
+  const preview = page.frameLocator('main iframe')
+  await page.waitForTimeout(4000)
+  const framedButtons = await preview.locator('button[aria-label^="Edit "]').count()
+  ok('the dashboard opens on the site, ready to edit', framedButtons >= 15, `${framedButtons} buttons`)
+  ok('the framed site has no staff strip of its own',
+     (await preview.locator('button:has-text("Done editing")').count()) === 0)
+}
 
 await page.goto('http://localhost:3000/admin', { waitUntil: 'domcontentloaded' })
 await page.waitForTimeout(2600)
@@ -870,8 +894,8 @@ ok('the dashboard no longer offers a second editor',
 ok('the dashboard has no backups tab and no newsletter tab',
    (await page.locator('aside button:has-text("Backups")').count()) === 0 &&
    (await page.locator('aside button:has-text("Newsletter")').count()) === 0)
-ok('it points at the pages instead',
-   (await page.locator('aside a:has-text("Edit the pages")').count()) === 1)
+ok('it opens the pages instead',
+   (await page.locator('aside button:has-text("Edit the pages")').count()) === 1)
 ok('the queues are still here',
    (await page.locator('aside button:has-text("Hall Bookings")').count()) === 1 &&
    (await page.locator('aside button:has-text("People & access")').count()) === 1)

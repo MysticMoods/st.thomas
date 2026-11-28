@@ -66,10 +66,11 @@ export function LoginForm({ demo }: { demo?: boolean }) {
       const json = await res.json()
       if (!res.ok) throw new Error(json.error ?? 'Sign in failed')
 
-      // Signing in puts the parish into administrative mode on the site itself.
+      // Signing in opens the dashboard, whose first panel is the site itself,
+      // open for editing — unless the sign-in was asked for from a page.
       window.sessionStorage.setItem('stc-editing', 'on')
       const next = new URLSearchParams(window.location.search).get('next')
-      window.location.href = next && next.startsWith('/') ? next : '/'
+      window.location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : '/admin'
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Sign in failed')
       setBusy(false)

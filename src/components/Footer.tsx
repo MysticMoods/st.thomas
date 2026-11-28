@@ -171,6 +171,7 @@ export function Footer({
             </Link>
             <Link
               href="/admin"
+              target="_top"
               className="inline-flex min-h-[36px] items-center transition-colors hover:text-gold-300"
             >
               {t(ui.footer.admin)}

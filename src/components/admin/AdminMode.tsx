@@ -44,14 +44,17 @@ export function AdminModeProvider({
   children: React.ReactNode
 }) {
   const [editing, setEditingState] = useState(false)
+  // Shown inside the dashboard's preview: always editing, and no strip of its
+  // own, because the dashboard around it already says all of that.
+  const framed = useFramed()
 
   // Everything fixed to the top of the window has to drop by the height of the
   // admin strip, so it is marked on the body rather than threaded through props.
   const pathname = usePathname()
   useEffect(() => {
-    const onPublicPage = isAdmin && !pathname?.startsWith('/admin')
+    const onPublicPage = isAdmin && !framed && !pathname?.startsWith('/admin')
     document.body.dataset.admin = onPublicPage ? 'true' : 'false'
-  }, [isAdmin, pathname])
+  }, [isAdmin, framed, pathname])
 
   // Editing survives a page change, so the vicar can walk down the site
   // correcting things without switching it back on each time.
@@ -71,10 +74,23 @@ export function AdminModeProvider({
   )
 
   return (
-    <AdminModeContext.Provider value={{ isAdmin, editing, setEditing, canEdit }}>
+    <AdminModeContext.Provider value={{ isAdmin, editing: editing || (isAdmin && framed), setEditing, canEdit }}>
       {children}
     </AdminModeContext.Provider>
   )
+}
+
+/** True when this page is shown inside another of the site's own pages. */
+function useFramed() {
+  const [framed, setFramed] = useState(false)
+  useEffect(() => {
+    try {
+      setFramed(window.self !== window.top)
+    } catch {
+      setFramed(true)
+    }
+  }, [])
+  return framed
 }
 
 export function useAdminMode() {
@@ -88,9 +104,10 @@ export function useAdminMode() {
 export function AdminBar() {
   const { isAdmin, editing, setEditing } = useAdminMode()
   const pathname = usePathname()
+  const framed = useFramed()
 
   // The dashboard has chrome of its own; the strip is for the public pages.
-  if (!isAdmin || pathname?.startsWith('/admin')) return null
+  if (!isAdmin || framed || pathname?.startsWith('/admin')) return null
 
   return (
     <div

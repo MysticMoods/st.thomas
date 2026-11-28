@@ -39,3 +39,6 @@ content/.image-originals
 /c[1-5]/
 
 __pycache__/
+
+# Past priests as received (scans from the parish book)
+/Priests/

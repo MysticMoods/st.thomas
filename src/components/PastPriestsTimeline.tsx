@@ -22,6 +22,9 @@ export function PastPriestsTimeline({ pastPriests }: { pastPriests: PastPriestsC
   })
   const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 28, restDelta: 0.0008 })
   const glow = useTransform(fill, (v) => `${v * 100}%`)
+  // Without their stories a timeline is mostly empty space; the line of
+  // vicars then reads best as a grid of portraits, in order.
+  const told = pastPriests.priests.some((p) => p.bio?.en?.trim() || p.years)
 
   return (
     <section id="past-priests" className="section relative overflow-hidden bg-[rgb(var(--page))]">
@@ -32,7 +35,9 @@ export function PastPriestsTimeline({ pastPriests }: { pastPriests: PastPriestsC
           subtitle={pastPriests.subtitle}
         />
 
-        <div ref={ref} className="relative mx-auto mt-24 max-w-5xl">
+        {!told ? <PortraitGrid priests={pastPriests.priests} /> : null}
+
+        <div ref={ref} className={cn('relative mx-auto mt-24 max-w-5xl', !told && 'hidden')}>
           {/* the spine */}
           <div
             className="absolute left-6 top-0 h-full w-px bg-[rgb(var(--line))] lg:left-1/2 lg:-translate-x-1/2"
@@ -53,12 +58,48 @@ export function PastPriestsTimeline({ pastPriests }: { pastPriests: PastPriestsC
 
           <ol className="flex flex-col gap-14 lg:gap-4">
             {pastPriests.priests.map((priest, i) => (
-              <TimelineEntry key={priest.years} priest={priest} index={i} />
+              <TimelineEntry key={priest.image || priest.name.en} priest={priest} index={i} />
             ))}
           </ol>
         </div>
       </div>
     </section>
+  )
+}
+
+function PortraitGrid({ priests }: { priests: PastPriestsContent['priests'] }) {
+  const { t } = useLang()
+  return (
+    <ol className="mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-x-3 gap-y-6 sm:mt-16 sm:grid-cols-3 sm:gap-x-5 md:grid-cols-4 lg:grid-cols-6">
+      {priests.map((priest, i) => (
+        <motion.li
+          key={priest.image || priest.name.en}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, delay: (i % 6) * 0.05, ease: EASE }}
+          className="group flex flex-col"
+        >
+          <figure className="relative overflow-hidden rounded-sm border border-[rgb(var(--line))] transition-all duration-500 ease-sacred group-hover:border-gold-300/70 group-hover:shadow-lift">
+            <SmartImage
+              src={priest.image}
+              alt={t(priest.name)}
+              width={900}
+              height={1125}
+              sizes="(max-width: 640px) 46vw, (max-width: 1024px) 24vw, 16vw"
+              wrapperClassName="aspect-[4/5] w-full"
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute left-2 top-2 rounded-sm bg-navy-950/75 px-2 py-0.5 font-sans text-[0.6rem] font-semibold tabular-nums tracking-[0.14em] text-gold-300 backdrop-blur-sm">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+          </figure>
+          <h3 className="mt-3 font-display text-[0.95rem] leading-snug text-[rgb(var(--ink))] sm:text-base">
+            {t(priest.name)}
+          </h3>
+        </motion.li>
+      ))}
+    </ol>
   )
 }
 
@@ -112,8 +153,9 @@ function TimelineEntry({
             className="h-full w-full object-cover transition-transform duration-700 ease-sacred"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 to-transparent px-4 pb-3 pt-10 text-left">
+            {/* the years where known; otherwise his place in the line of vicars */}
             <span className="font-sans text-2xs font-semibold uppercase tracking-[0.18em] tabular-nums text-gold-300">
-              {priest.years}
+              {priest.years || `No. ${index + 1}`}
             </span>
           </figcaption>
         </figure>
@@ -123,16 +165,20 @@ function TimelineEntry({
         <h3 className="font-display text-xl leading-snug text-[rgb(var(--ink))] sm:text-2xl">
           {t(priest.name)}
         </h3>
-        <p className="mt-2 font-sans text-2xs uppercase tracking-[0.22em] tabular-nums text-gold-600 dark:text-gold-400">
-          {priest.years}
-        </p>
+        {priest.years ? (
+          <p className="mt-2 font-sans text-2xs uppercase tracking-[0.22em] tabular-nums text-gold-600 dark:text-gold-400">
+            {priest.years}
+          </p>
+        ) : null}
         <span
           className={cn('mt-3 block h-px w-14 bg-gold-line sm:mt-5', left ? '' : 'lg:ml-auto')}
           aria-hidden="true"
         />
-        <p className="mt-3 max-w-prose font-sans text-sm leading-relaxed text-[rgb(var(--muted))] sm:mt-5 sm:text-[0.97rem]">
-          {t(priest.bio)}
-        </p>
+        {t(priest.bio).trim() ? (
+          <p className="mt-3 max-w-prose font-sans text-sm leading-relaxed text-[rgb(var(--muted))] sm:mt-5 sm:text-[0.97rem]">
+            {t(priest.bio)}
+          </p>
+        ) : null}
       </div>
     </motion.li>
   )
